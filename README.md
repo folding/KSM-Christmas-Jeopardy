@@ -22,7 +22,7 @@ Buzzing in and judging happen in person. The board handles clue availability and
 2. Choose three or four teams and enter their names.
 3. Use the fullscreen button, or your browser's fullscreen command, for the TV display.
 4. Click a dollar amount to show its clue. Opening a clue immediately marks it as used.
-5. After the judges confirm the response, select a team to award the clue value. Choose **No correct response** to close it without scoring.
+5. After the judges confirm the response, select a team to award the clue value. Choose **No award** to close it without scoring.
 
 Used tiles remain clickable for corrections. **New game** asks for confirmation before clearing that game's saved progress.
 
