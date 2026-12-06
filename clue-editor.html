@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Christmas Jeopardy — Clue Editor</title>
+  <style>
+    :root { font-family: "Segoe UI", Arial, sans-serif; color: #18213a; background: #edf0f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #3874d3; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .shell { max-width: 1300px; padding: 30px 24px 50px; margin: auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: #526483; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+    h1 { margin: 0; font-size: 32px; letter-spacing: -.035em; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    button { min-height: 44px; padding: 10px 16px; border: 1px solid #bcc7d8; background: white; color: #18213a; font-weight: 650; border-radius: 7px; }
+    button:hover:not(:disabled) { background: #e2eafa; }
+    button.primary { background: #18397c; border-color: #18397c; color: white; }
+    button.primary:hover:not(:disabled) { background: #264f9f; }
+    .help { background: #e0e8f8; border: 1px solid #c5d2e9; border-radius: 8px; padding: 15px 18px; font-size: 14px; line-height: 1.65; margin: 0 0 14px; }
+    .help p { margin: 0; }
+    .help p + p { margin-top: 5px; }
+    .statusbar { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; font-size: 14px; color: #4d5f7a; margin: 15px 0; }
+    #dirty { font-weight: 700; color: #875106; }
+    .error { background: #fff0ec; border: 1px solid #d59683; color: #852c19; padding: 13px 16px; border-radius: 7px; font-size: 15px; line-height: 1.6; }
+    .workspace { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 24px; }
+    aside { position: sticky; top: 20px; background: white; border: 1px solid #d1d9e5; padding: 16px; border-radius: 10px; }
+    aside h2 { font-size: 12px; color: #526483; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 13px; }
+    nav { display: grid; gap: 6px; }
+    nav button { text-align: left; font-size: 14px; font-weight: 600; border-color: transparent; overflow-wrap: anywhere; }
+    nav button[aria-current="true"] { background: #e4ecfc; border-color: #b6c8ed; color: #18397c; }
+    .empty { padding: 65px 25px; text-align: center; background: white; border: 1px dashed #aebcd1; border-radius: 10px; color: #526483; }
+    .empty h2 { color: #18213a; font-size: 24px; margin: 0 0 10px; }
+    .empty p { max-width: 540px; margin: 0 auto 23px; line-height: 1.6; }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .category-heading { padding: 21px 24px; background: #18397c; border-radius: 10px; margin-bottom: 18px; color: white; }
+    .category-heading label { color: #e0e8fc; }
+    .category-heading input { font-size: 23px; font-weight: 700; background: #ffffff12; border-color: #ffffff60; color: white; }
+    .category-heading p { color: #d1def7; font-size: 13px; margin: 10px 0 0; }
+    label { display: block; font-size: 14px; font-weight: 650; color: #435574; margin-bottom: 7px; }
+    input, textarea { width: 100%; min-width: 0; border: 1px solid #b6c3d6; border-radius: 6px; background: white; padding: 11px 12px; font-size: 16px; color: #18213a; }
+    textarea { resize: vertical; line-height: 1.55; min-height: 80px; }
+    .clue-card { background: white; border: 1px solid #d1d9e5; border-radius: 10px; padding: 22px 24px; margin-bottom: 18px; }
+    .clue-card h2 { font-size: 24px; margin: 0 0 20px; color: #18397c; }
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-hint { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #5d6b81; }
+    details { border-top: 1px solid #dde3ec; padding-top: 12px; }
+    summary { cursor: pointer; font-size: 14px; font-weight: 650; color: #425d91; padding: 5px 0; }
+    .extra-fields { margin-top: 17px; }
+    .extra-fields textarea { min-height: 75px; font-size: 14px; }
+    .file-input { display: none; }
+    @media (max-width: 760px) { .shell { padding: 22px 16px 35px; } .workspace { grid-template-columns: 1fr; gap: 16px; } aside { position: static; } nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .clue-card, .category-heading { padding: 20px 18px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><p class="eyebrow">Christmas Jeopardy · Single round</p><h1>Clue editor</h1></div>
+      <div class="actions">
+        <button id="open" type="button">Open clues.json</button>
+        <button class="primary" id="save" type="button" disabled>Save changes</button>
+        <button id="download" type="button" disabled>Download a copy</button>
+      </div>
+    </header>
+    <div class="help">
+      <p id="save-help">Open your clues.json, edit a category or clue, then save changes back to the same file.</p>
+      <p>This edits the JSON file. The game board and judges' page keep their included copies until those copies are updated; the judges' page can also load the saved JSON.</p>
+    </div>
+    <div class="statusbar"><span id="status" role="status" aria-live="polite">No file open</span><span id="dirty" aria-live="polite"></span></div>
+    <p class="error" id="error" role="alert" hidden></p>
+    <input class="file-input" id="file" type="file" accept=".json,application/json" aria-label="Choose clues.json">
+    <section class="empty" id="empty"><h2>Start with your clue file</h2><p>Choose clues.json from the project folder. All eight categories and their five dollar amounts will be available to edit.</p><button class="primary" id="open-empty" type="button">Open clues.json</button></section>
+    <div class="workspace" id="workspace" hidden>
+      <aside><h2>Categories</h2><nav id="categories" aria-label="Choose a category"></nav></aside>
+      <form id="editor-form"><fieldset id="editor-fields"></fieldset></form>
+    </div>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const canOpen = typeof window.showOpenFilePicker === 'function';
+      const canSaveAs = typeof window.showSaveFilePicker === 'function';
+      const pickerOptions = { types: [{ description: 'Jeopardy clue JSON', accept: { 'application/json': ['.json'] } }] };
+      let data = null, handle = null, fileName = '', baseText = '', savedJSON = '', active = 0, busy = false;
+      const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+      const money = (value) => '$' + value.toLocaleString('en-US');
+      const serialize = () => JSON.stringify(data, null, 2) + '\n';
+      const isDirty = () => !!data && serialize() !== savedJSON;
+
+      function validateData(candidate) {
+        if (!candidate || typeof candidate.id !== 'string' || !candidate.id.trim() || !Array.isArray(candidate.categories) || candidate.categories.length !== 8) throw new Error('The file must have a game id and exactly 8 categories.');
+        const categoryIds = new Set(), clueIds = new Set();
+        candidate.categories.forEach((category) => {
+          if (!category || typeof category.id !== 'string' || !category.id.trim() || categoryIds.has(category.id) || typeof category.name !== 'string' || !category.name.trim() || !Array.isArray(category.clues) || category.clues.length !== 5) throw new Error('Every category needs a unique id, a name, and 5 clues.');
+          categoryIds.add(category.id);
+          category.clues.forEach((clue, row) => {
+            if (!clue || typeof clue.id !== 'string' || !clue.id.trim() || clueIds.has(clue.id) || clue.value !== [200, 400, 600, 800, 1000][row] || typeof clue.text !== 'string' || !clue.text.trim() || typeof clue.response !== 'string' || !clue.response.trim()) throw new Error('Every clue needs a unique id, text, a correct response, and its original dollar amount.');
+            clueIds.add(clue.id);
+            for (const field of ['acceptedResponses', 'sources', 'funFactSources']) if (clue[field] !== undefined && (!Array.isArray(clue[field]) || clue[field].some(value => typeof value !== 'string'))) throw new Error(field + ' must be a list of text values.');
+            if (clue.verificationNote !== undefined && typeof clue.verificationNote !== 'string') throw new Error('Judging notes must be text.');
+            if (clue.funFact !== undefined && typeof clue.funFact !== 'string') throw new Error('Fun facts must be text.');
+          });
+        });
+        return candidate;
+      }
+
+      function updateControls() {
+        $('save').disabled = busy || !data || !isDirty();
+        $('download').disabled = busy || !data;
+        $('open').disabled = busy;
+        $('open-empty').disabled = busy;
+        $('editor-fields').disabled = busy;
+        $('dirty').textContent = isDirty() ? 'Unsaved changes' : data ? 'No unsaved changes' : '';
+        $('save').textContent = canSaveAs || handle ? 'Save changes' : 'Download updated JSON';
+      }
+      function setBusy(value) { busy = value; updateControls(); }
+      function showError(message) { $('error').textContent = message; $('error').hidden = false; }
+      function clearError() { $('error').hidden = true; }
+
+      function renderNav() {
+        $('categories').replaceChildren();
+        data.categories.forEach((category, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = category.name || 'Unnamed category';
+          button.setAttribute('aria-current', String(index === active));
+          button.addEventListener('click', () => { if (!busy) { active = index; renderNav(); renderEditor(); } });
+          $('categories').append(button);
+        });
+      }
+
+      function renderEditor() {
+        const category = data.categories[active];
+        $('editor-fields').innerHTML = `<div class="category-heading"><label for="category-name">Category name</label><input id="category-name" data-field="name" maxlength="80" value="${escapeHTML(category.name)}"><p>Category ${active + 1} of 8 · Dollar amounts and IDs stay fixed.</p></div>` + category.clues.map((clue, row) => `
+          <section class="clue-card" aria-labelledby="clue-heading-${row}">
+            <h2 id="clue-heading-${row}">${money(clue.value)}</h2>
+            <div class="field"><label for="text-${row}">Clue shown on the board</label><textarea id="text-${row}" data-row="${row}" data-field="text" rows="3">${escapeHTML(clue.text)}</textarea></div>
+            <div class="field"><label for="response-${row}">Correct response</label><textarea id="response-${row}" data-row="${row}" data-field="response" rows="2">${escapeHTML(clue.response)}</textarea><p class="field-hint">Use question form, such as “Who is Mariah Carey?” or “What is Boxing Day?”</p></div>
+            <div class="field"><label for="fun-fact-${row}">Fun fact (optional)</label><textarea id="fun-fact-${row}" data-row="${row}" data-field="funFact" rows="3">${escapeHTML(clue.funFact || '')}</textarea><p class="field-hint">Appears below the response and accepted alternatives in the judges' reference, including printed copies.</p></div>
+            <div class="field"><label for="fun-fact-sources-${row}">Fun fact source links — one per line</label><textarea id="fun-fact-sources-${row}" data-row="${row}" data-field="funFactSources" rows="2">${escapeHTML((clue.funFactSources || []).join('\n'))}</textarea><p class="field-hint">Use complete http:// or https:// links to sources supporting the fun fact.</p></div>
+            <details><summary>Accepted alternatives, judging notes &amp; sources</summary><div class="extra-fields">
+              <div class="field"><label for="alternatives-${row}">Accepted alternatives — one per line</label><textarea id="alternatives-${row}" data-row="${row}" data-field="acceptedResponses">${escapeHTML((clue.acceptedResponses || []).join('\n'))}</textarea></div>
+              <div class="field"><label for="notes-${row}">Judging notes</label><textarea id="notes-${row}" data-row="${row}" data-field="verificationNote">${escapeHTML(clue.verificationNote || '')}</textarea></div>
+              <div class="field"><label for="sources-${row}">Source links — one per line</label><textarea id="sources-${row}" data-row="${row}" data-field="sources">${escapeHTML((clue.sources || []).join('\n'))}</textarea></div>
+            </div></details>
+          </section>`).join('');
+      }
+
+      function adoptFile(candidate, fileHandle, name, text) {
+        data = validateData(candidate);
+        handle = fileHandle;
+        fileName = name;
+        baseText = text;
+        savedJSON = serialize();
+        active = 0;
+        $('empty').hidden = true;
+        $('workspace').hidden = false;
+        $('status').textContent = `${fileName} · 8 categories · 40 clues${handle ? ' · Saves to this file' : ' · Choose a save location when saving'}`;
+        renderNav(); renderEditor(); clearError(); updateControls();
+      }
+
+      async function openFile() {
+        if (busy || (isDirty() && !window.confirm('Open another file and discard your unsaved edits? Download a copy first if you want to keep them.'))) return;
+        clearError();
+        if (!canOpen) { $('file').click(); return; }
+        setBusy(true);
+        try {
+          const [selected] = await window.showOpenFilePicker({ ...pickerOptions, multiple: false });
+          const file = await selected.getFile();
+          const text = await file.text();
+          adoptFile(JSON.parse(text), selected, file.name, text);
+        } catch (error) {
+          if (error.name === 'SecurityError' || error.name === 'NotAllowedError') {
+            showError('Direct file access is unavailable here. Use the file selector to open the JSON. Saving may require choosing the file again, or downloading a replacement.');
+            $('file').click();
+          } else if (error.name !== 'AbortError') showError('Could not open the file. ' + error.message + ' Your current edits have been kept.');
+        } finally { setBusy(false); }
+      }
+
+      $('file').addEventListener('change', async () => {
+        const file = $('file').files[0];
+        if (!file || busy) return;
+        setBusy(true);
+        try { const text = await file.text(); adoptFile(JSON.parse(text), null, file.name, text); }
+        catch (error) { showError('Could not open the file. ' + error.message + ' Your current edits have been kept.'); }
+        finally { $('file').value = ''; setBusy(false); }
+      });
+
+      $('editor-fields').addEventListener('input', (event) => {
+        if (!data || busy) return;
+        const { field, row } = event.target.dataset;
+        if (field === 'name') { data.categories[active].name = event.target.value; renderNav(); }
+        else if (['text', 'response', 'acceptedResponses', 'verificationNote', 'sources', 'funFact', 'funFactSources'].includes(field) && /^\d+$/.test(row)) {
+          const clue = data.categories[active].clues[Number(row)];
+          if (!clue) return;
+          if (['acceptedResponses', 'sources', 'funFactSources'].includes(field)) clue[field] = event.target.value.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
+          else clue[field] = event.target.value;
+        } else return;
+        clearError(); updateControls();
+      });
+
+      function validateEdits() {
+        for (let index = 0; index < data.categories.length; index++) {
+          const category = data.categories[index];
+          let message = '', field = '';
+          if (!category.name.trim()) { message = `Category ${index + 1} needs a name.`; field = 'category-name'; }
+          for (let row = 0; row < category.clues.length && !message; row++) {
+            const clue = category.clues[row];
+            if (!clue.text.trim()) { message = `${category.name}, ${money(clue.value)} needs clue text.`; field = `text-${row}`; }
+            else if (!clue.response.trim().endsWith('?')) { message = `${category.name}, ${money(clue.value)} needs a correct response in question form ending in a question mark.`; field = `response-${row}`; }
+            else if ((clue.acceptedResponses || []).some(response => !response.trim().endsWith('?'))) { message = `${category.name}, ${money(clue.value)}: accepted alternatives should also end in a question mark.`; field = `alternatives-${row}`; }
+            else if ((clue.sources || []).some(url => { try { return !['https:', 'http:'].includes(new URL(url).protocol); } catch { return true; } })) { message = `${category.name}, ${money(clue.value)} has an invalid source URL.`; field = `sources-${row}`; }
+            else if ((clue.funFactSources || []).some(url => { try { return !['https:', 'http:'].includes(new URL(url).protocol); } catch { return true; } })) { message = `${category.name}, ${money(clue.value)} has an invalid fun fact source URL. Use a complete http:// or https:// link.`; field = `fun-fact-sources-${row}`; }
+          }
+          if (message) {
+            active = index; renderNav(); renderEditor(); showError(message);
+            const input = $(field); input.closest('details')?.setAttribute('open', ''); input.focus();
+            return false;
+          }
+        }
+        validateData(data);
+        return true;
+      }
+
+      function downloadCopy() {
+        if (!data || busy) return;
+        if (!validateEdits()) return;
+        const url = URL.createObjectURL(new Blob([serialize()], { type: 'application/json' }));
+        const link = document.createElement('a');
+        link.href = url; link.download = 'clues.json'; link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        $('status').textContent = 'Download prepared. If using it as a replacement, save it over clues.json. The original file has not been changed by this download.';
+      }
+
+      async function saveFile() {
+        if (!data || busy || !isDirty()) return;
+        clearError();
+        if (!validateEdits()) return;
+        if (!handle && !canSaveAs) { downloadCopy(); return; }
+        setBusy(true);
+        let stream;
+        try {
+          const target = handle || await window.showSaveFilePicker({ ...pickerOptions, suggestedName: 'clues.json' });
+          if (handle) {
+            const current = await target.getFile();
+            if (await current.text() !== baseText) throw new Error('The file changed outside this editor. Download a copy of your edits, then reopen the current file before saving.');
+          }
+          const output = serialize();
+          stream = await target.createWritable();
+          await stream.write(output);
+          await stream.close();
+          stream = null;
+          handle = target; baseText = output; savedJSON = output;
+          fileName = target.name || fileName || 'clues.json';
+          $('status').textContent = `Saved changes to ${fileName} · 8 categories · 40 clues`;
+        } catch (error) {
+          if (stream) { try { await stream.abort(); } catch {} }
+          if (error.name !== 'AbortError') showError('Could not save. ' + error.message + ' Your edits remain in the editor.');
+        } finally { setBusy(false); }
+      }
+
+      $('open').addEventListener('click', openFile);
+      $('open-empty').addEventListener('click', openFile);
+      $('save').addEventListener('click', saveFile);
+      $('download').addEventListener('click', downloadCopy);
+      $('editor-form').addEventListener('submit', (event) => event.preventDefault());
+      document.addEventListener('keydown', (event) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); saveFile(); } });
+      window.addEventListener('beforeunload', (event) => { if (isDirty()) { event.preventDefault(); event.returnValue = ''; } });
+      if (!canOpen || !canSaveAs) $('save-help').textContent = 'Open clues.json to edit it. Direct overwrite works best in desktop Chrome or Edge. If direct file access is unavailable, download the updated JSON and replace clues.json yourself.';
+      updateControls();
+    })();
+  </script>
+</body>
+</html>

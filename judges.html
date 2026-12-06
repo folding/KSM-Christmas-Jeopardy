@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Christmas Jeopardy — Judges' Reference</title>
+  <style>
+    :root { font-family: "Segoe UI", Arial, sans-serif; color: #18213a; background: #edf0f5; font-synthesis: none; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #1a54ba; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .controls { max-width: 1140px; margin: 0 auto; padding: 34px 24px 24px; }
+    .eyebrow { margin: 0 0 8px; color: #3e527a; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+    h1 { font-size: clamp(27px, 4vw, 38px); letter-spacing: -.035em; margin: 0 0 10px; }
+    .intro { margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #4e5d75; max-width: 780px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button { min-height: 44px; border: 1px solid #b8c3d5; border-radius: 7px; background: white; color: #18213a; padding: 10px 18px; font-weight: 650; font-size: 15px; }
+    .button:hover { background: #e5ecf8; }
+    .button.primary { background: #18397c; color: white; border-color: #18397c; }
+    .button.primary:hover { background: #244b9b; }
+    .button:disabled { cursor: default; opacity: .55; }
+    .notes-choice { display: inline-flex; align-items: center; gap: 8px; padding: 10px 0 10px 5px; font-size: 15px; cursor: pointer; }
+    .notes-choice input { width: 18px; height: 18px; accent-color: #18397c; }
+    .file-help, .print-help { font-size: 13px; color: #586880; line-height: 1.6; margin: 13px 0 0; }
+    .print-help { margin-top: 5px; }
+    .status { margin-top: 16px; color: #315d47; font-size: 14px; font-weight: 600; }
+    .error { padding: 12px 15px; background: #fff0eb; border: 1px solid #dc9b89; border-radius: 7px; color: #8a2b18; font-size: 15px; line-height: 1.5; margin: 14px 0 0; }
+    .sheets { max-width: 1140px; margin: 0 auto; padding: 0 24px 36px; }
+    .sheet { background: white; border: 1px solid #d4dbe5; border-radius: 4px; padding: 28px 30px 20px; box-shadow: 0 5px 24px #1323490a; margin-bottom: 24px; }
+    .sheet-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; border-bottom: 2px solid #18213a; padding-bottom: 10px; margin-bottom: 20px; }
+    .sheet-title { font-size: 21px; font-weight: 800; letter-spacing: -.025em; }
+    .sheet-subtitle { font-size: 12px; color: #52617b; font-weight: 600; }
+    .category-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+    .category { min-width: 0; }
+    .category h2 { font-size: 20px; line-height: 1.2; margin: 0 0 15px; padding-bottom: 9px; border-bottom: 1px solid #c5cedb; letter-spacing: -.025em; }
+    .clue { padding: 0 0 13px; margin: 0 0 13px; border-bottom: 1px solid #e3e7ee; break-inside: avoid; page-break-inside: avoid; }
+    .clue:last-child { border-bottom: 0; margin-bottom: 0; }
+    .clue-line { display: grid; grid-template-columns: 55px minmax(0, 1fr); gap: 10px; }
+    .amount { font-size: 15px; font-weight: 800; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    .clue-text { font-size: 15px; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
+    .response { font-size: 15px; line-height: 1.4; font-weight: 750; margin: 5px 0 0; overflow-wrap: anywhere; }
+    .alternatives { font-size: 12px; color: #3a4960; line-height: 1.4; margin: 4px 0 0; overflow-wrap: anywhere; }
+    .fun-fact { font-size: 12px; color: #364c45; line-height: 1.45; margin: 7px 0 0; overflow-wrap: anywhere; }
+    .fun-fact-sources { font-size: 11px; margin: 3px 0 0; }
+    .fun-fact-sources a { color: #315b89; text-underline-offset: 2px; margin-right: 10px; }
+    .judge-note { font-size: 12px; color: #48536a; line-height: 1.45; margin: 6px 0 0; padding-left: 9px; border-left: 2px solid #b8c3d5; overflow-wrap: anywhere; }
+    body:not(.show-notes) .judge-note { display: none; }
+    .sheet-footer { margin: 19px 0 0; border-top: 1px solid #d4dbe5; padding-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; color: #5b6678; }
+    .file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0; }
+    @media (max-width: 760px) { .category-pair { grid-template-columns: 1fr; gap: 22px; } .controls { padding: 25px 16px 20px; } .sheets { padding: 0 16px 24px; } .sheet { padding: 22px 19px 17px; } }
+    @page { size: letter landscape; margin: .45in; }
+    @media print {
+      :root, body { background: white; color: black; }
+      .controls, .screen-only, .fun-fact-sources { display: none !important; }
+      .sheets { max-width: none; margin: 0; padding: 0; }
+      .sheet { border: 0; border-radius: 0; box-shadow: none; margin: 0; padding: 0; break-after: page; page-break-after: always; }
+      .sheet:last-child { break-after: auto; page-break-after: auto; }
+      .sheet-heading { margin-bottom: 12pt; padding-bottom: 7pt; border-bottom: 1.5pt solid black; }
+      .sheet-title { font-size: 16pt; }
+      .sheet-subtitle { font-size: 9pt; color: black; }
+      .category-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3in; }
+      .category h2 { font-size: 14pt; margin-bottom: 10pt; padding-bottom: 6pt; border-color: #777; break-after: avoid; page-break-after: avoid; }
+      .clue { padding-bottom: 8pt; margin-bottom: 8pt; border-color: #bbb; }
+      .clue-line { grid-template-columns: 39pt minmax(0, 1fr); gap: 7pt; }
+      .amount, .clue-text, .response { font-size: 10.5pt; line-height: 1.32; color: black; }
+      .response { margin-top: 3pt; }
+      .alternatives, .judge-note, .fun-fact { font-size: 9pt; line-height: 1.3; color: black; margin-top: 3pt; }
+      .judge-note { padding-left: 6pt; border-color: #888; }
+      .sheet-footer { margin-top: 10pt; padding-top: 6pt; font-size: 8pt; color: black; border-color: #888; }
+    }
+  </style>
+</head>
+<body>
+  <header class="controls">
+    <p class="eyebrow">Single Jeopardy · Christmas party</p>
+    <h1>Judges' reference</h1>
+    <p class="intro">Every clue and its correct response, grouped by category and dollar amount. Accepted alternatives and verified fun facts appear below the responses. Fun facts are also included when printing.</p>
+    <div class="toolbar">
+      <button class="button primary" id="print" type="button" disabled>Print reference</button>
+      <button class="button" id="choose-file" type="button">Load clues.json</button>
+      <input class="file-input" id="clue-file" type="file" accept=".json,application/json" aria-label="Choose a clue JSON file" tabindex="-1">
+      <label class="notes-choice"><input type="checkbox" id="show-notes">Include judging notes</label>
+    </div>
+    <p class="file-help">The current clues are included. If you update clues.json, use Load clues.json to read the updated file directly from your computer.</p>
+    <p class="print-help">Print on US Letter in landscape, at 100% scale. Turn off browser headers and footers. Two categories per sheet; optional notes may add pages.</p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="error" id="error" role="alert" hidden></p>
+  </header>
+  <main class="sheets" id="sheets" aria-label="Clues and correct responses"></main>
+  <noscript><p class="controls">Please enable JavaScript to load the judges' reference.</p></noscript>
+
+  <!-- Current snapshot of clues.json, so this file also opens ready to print
+       using file://. The file picker reads an updated JSON file without a server.
+       On HTTP(S), the page automatically attempts to read the adjacent clues.json. -->
+  <script id="reference-data" type="application/json">
+{
+  "id": "christmas-party-custom-v1",
+  "sourceFile": "Category-Clue-List.txt",
+  "verifiedOn": "2026-12-06",
+  "categories": [
+    {
+      "id": "christmas-songs",
+      "name": "Christmas Songs",
+      "clues": [
+        {
+          "id": "christmas-songs-200",
+          "value": 200,
+          "text": "This artist released the hit song All I Want for Christmas Is You in 1994.",
+          "response": "Who is Mariah Carey?",
+          "originalText": "This artist makes 3 million annually in royalties for her hit song \"All I want for Christmas\"",
+          "editorialNote": "Replaced the unsourced fixed annual royalty figure with the documented release year and supplied the complete song title. The intended response is unchanged.",
+          "sources": [
+            "https://www.sonymusic.com/legacy/all-i-want-for-christmas-is-you-makes-history/"
+          ],
+          "funFact": "In 2024, law firm Manatt estimated the song's earnings at about $3.4 million per year. That is an estimate, rather than a confirmed fixed yearly payment.",
+          "funFactSources": [
+            "https://www.manatt.com/insights/news/2024/bromley-quoted-in-cnbc-about-revenue-for-artists-t"
+          ],
+          "funFactVerifiedOn": "2026-12-06"
+        },
+        {
+          "id": "christmas-songs-400",
+          "value": 400,
+          "text": "This song features a partridge and increasingly extravagant gifts.",
+          "response": "What is The Twelve Days of Christmas?",
+          "sources": [
+            "https://aspace.lib.uiowa.edu/repositories/2/resources/504"
+          ]
+        },
+        {
+          "id": "christmas-songs-600",
+          "value": 600,
+          "text": "This Christmas carol by Isaac Watts celebrates the arrival of the Lord and calls the world to rejoice.",
+          "response": "What is Joy to the World?",
+          "originalText": "This Christmas carol celebrates the arrival of the Savior and calls the world to rejoice",
+          "editorialNote": "Added the lyricist to distinguish the intended carol from other songs celebrating the Savior's arrival.",
+          "sources": [
+            "https://hymnary.org/text/joy_to_the_world_the_lord_is_come"
+          ],
+          "funFact": "Isaac Watts first published the words in 1719 in The Psalms of David Imitated, as a paraphrase of Psalm 98.",
+          "funFactSources": [
+            "https://www.hymnary.org/text/joy_to_the_world_the_lord_is_come?page=1&q=text%2Fjoy_to_the_world_the_lord_is_come"
+          ],
+          "funFactVerifiedOn": "2026-12-06"
+        },
+        {
+          "id": "christmas-songs-800",
+          "value": 800,
+          "text": "The lead singer of this group wants a hula hoop for Christmas.",
+          "response": "Who are Alvin and the Chipmunks?",
+          "acceptedResponses": [
+            "Who are the Chipmunks?"
+          ],
+          "verificationNote": "Alvin is the member who asks for a hula hoop in The Chipmunk Song (Christmas Don't Be Late). The clue asks for the group, rather than Alvin alone.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/The_Chipmunk_Song_(Christmas_Don%27t_Be_Late)"
+          ]
+        },
+        {
+          "id": "christmas-songs-1000",
+          "value": 1000,
+          "text": "This Christmas carol is sung to the melody of Greensleeves.",
+          "response": "What is the carol What Child Is This?",
+          "sources": [
+            "https://hymnary.org/text/what_child_is_this_who_laid_to_rest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "christmas-around-the-world",
+      "name": "Christmas Around the World",
+      "clues": [
+        {
+          "id": "christmas-around-the-world-200",
+          "value": 200,
+          "text": "This British holiday is celebrated on December 26.",
+          "response": "What is Boxing Day?",
+          "sources": [
+            "https://www.timeanddate.com/holidays/uk/boxing-day"
+          ]
+        },
+        {
+          "id": "christmas-around-the-world-400",
+          "value": 400,
+          "text": "In this country, a celebration called Las Posadas reenacts Mary and Joseph's search for lodging.",
+          "response": "What is Mexico?",
+          "verificationNote": "Corrected Los Posadas to Las Posadas. The tradition is also observed elsewhere, but Mexico is the intended and well-established response.",
+          "sources": [
+            "https://chesmrc.org/memories-from-mexico/"
+          ]
+        },
+        {
+          "id": "christmas-around-the-world-600",
+          "value": 600,
+          "text": "In this Asian country, eating KFC for Christmas is a popular tradition.",
+          "response": "What is Japan?",
+          "sources": [
+            "https://global.kfc.com/stories/how-kentucky-for-christmas-began-in-japan"
+          ]
+        },
+        {
+          "id": "christmas-around-the-world-800",
+          "value": 800,
+          "text": "This many Yule Lads visit children before Christmas in Icelandic folklore.",
+          "response": "What is thirteen?",
+          "sources": [
+            "https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/"
+          ]
+        },
+        {
+          "id": "christmas-around-the-world-1000",
+          "value": 1000,
+          "text": "This broom-riding woman delivers gifts around Epiphany in Italian folklore.",
+          "response": "Who is La Befana?",
+          "acceptedResponses": [
+            "Who is Befana?"
+          ],
+          "sources": [
+            "https://www.italia.it/en/italy/things-to-do/epiphany-in-italy-befana-meaning-and-traditions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-christmas-story",
+      "name": "The Christmas Story",
+      "clues": [
+        {
+          "id": "the-christmas-story-200",
+          "value": 200,
+          "text": "This angel told Mary she would give birth to Jesus.",
+          "response": "Who is Gabriel?",
+          "verificationNote": "Luke 1:26–31 identifies Gabriel as the angel sent to Mary.",
+          "sources": [
+            "https://bible.usccb.org/bible/luke/1"
+          ]
+        },
+        {
+          "id": "the-christmas-story-400",
+          "value": 400,
+          "text": "Jesus was born in this town.",
+          "response": "What is Bethlehem?",
+          "verificationNote": "The birth narratives identify Bethlehem in Judea; see Luke 2:4–7 and Matthew 2:1.",
+          "sources": [
+            "https://bible.usccb.org/bible/luke/2",
+            "https://bible.usccb.org/bible/matthew/2"
+          ]
+        },
+        {
+          "id": "the-christmas-story-600",
+          "value": 600,
+          "text": "These are the three gifts brought to Jesus by the wise men.",
+          "response": "What are gold, frankincense, and myrrh?",
+          "verificationNote": "Matthew 2:11 names all three gifts. All three are required; their order does not matter. The text does not specify the number of wise men.",
+          "sources": [
+            "https://bible.usccb.org/bible/matthew/2"
+          ]
+        },
+        {
+          "id": "the-christmas-story-800",
+          "value": 800,
+          "text": "This Roman emperor ordered the census mentioned in Luke's account of Jesus' birth.",
+          "response": "Who is Caesar Augustus?",
+          "acceptedResponses": [
+            "Who is Augustus?",
+            "Who is Octavian?"
+          ],
+          "verificationNote": "Luke 2:1 names Caesar Augustus. The clue asks what Luke's narrative says, rather than attempting to resolve historical questions about the census.",
+          "sources": [
+            "https://bible.usccb.org/bible/luke/2"
+          ]
+        },
+        {
+          "id": "the-christmas-story-1000",
+          "value": 1000,
+          "text": "This Old Testament prophet foretold that a ruler would come from Bethlehem.",
+          "response": "Who is Micah?",
+          "verificationNote": "The Bethlehem prophecy is Micah 5:2 in many English Bibles, numbered Micah 5:1 in the USCCB edition linked here.",
+          "sources": [
+            "https://bible.usccb.org/bible/micah/5",
+            "https://bible.usccb.org/bible/matthew/2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "christmas-movies",
+      "name": "Christmas Movies",
+      "clues": [
+        {
+          "id": "christmas-movies-200",
+          "value": 200,
+          "text": "In Home Alone, this boy is left behind when his family goes to France.",
+          "response": "Who is Kevin McCallister?",
+          "acceptedResponses": [
+            "Who is Kevin?"
+          ],
+          "sources": [
+            "https://d23.com/5-fantastic-things-to-watch-this-week-122120/",
+            "https://d23.com/quiz-how-much-do-you-know-about-home-alone/"
+          ]
+        },
+        {
+          "id": "christmas-movies-400",
+          "value": 400,
+          "text": "In this 1947 movie, a man claiming to be Santa Claus stands trial.",
+          "response": "What is Miracle on 34th Street?",
+          "sources": [
+            "https://www.disneyplus.com/explore/articles/classic-christmas-movies"
+          ]
+        },
+        {
+          "id": "christmas-movies-600",
+          "value": 600,
+          "text": "This is George Bailey's guardian angel in It's a Wonderful Life.",
+          "response": "Who is Clarence?",
+          "sources": [
+            "https://www.paramount.com/movies/its-a-wonderful-life"
+          ]
+        },
+        {
+          "id": "christmas-movies-800",
+          "value": 800,
+          "text": "This Muppet plays Charles Dickens, the narrator of The Muppet Christmas Carol.",
+          "response": "Who is Gonzo?",
+          "acceptedResponses": [
+            "Who is the Great Gonzo?"
+          ],
+          "sources": [
+            "https://d23.com/this-day/the-muppet-christmas-carol-premieres/"
+          ]
+        },
+        {
+          "id": "christmas-movies-1000",
+          "value": 1000,
+          "text": "This bunny Muppet sings at Scrooge's door in The Muppet Christmas Carol.",
+          "response": "Who is Bean Bunny?",
+          "verificationNote": "Bean Bunny is the caroler at whom Scrooge throws a wreath.",
+          "sources": [
+            "https://muppet.fandom.com/wiki/Good_King_Wenceslas",
+            "https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "christmas-treats",
+      "name": "Christmas Treats",
+      "clues": [
+        {
+          "id": "christmas-treats-200",
+          "value": 200,
+          "text": "According to a traditional origin story, this shepherd's tool inspired the hooked shape of the candy cane.",
+          "response": "What is a shepherd's crook?",
+          "acceptedResponses": [
+            "What is a shepherd's staff?"
+          ],
+          "originalText": "This tool is said to be the inspiration for the candy cane.",
+          "editorialNote": "Explicitly framed the origin story as tradition, rather than established history. The shepherd's-crook explanation is folklore, not a proven account of the candy cane's invention.",
+          "sources": [
+            "https://www.history.com/articles/candy-canes-invented-germany?linkId=61077526"
+          ],
+          "funFact": "A popular legend traces the hooked candy to a choirmaster in Cologne in 1670, who supposedly gave it to children to keep them quiet. The tale is folklore, not a proven origin story.",
+          "funFactSources": [
+            "https://www.history.com/articles/candy-canes-invented-germany?linkId=61077526"
+          ],
+          "funFactVerifiedOn": "2026-12-06"
+        },
+        {
+          "id": "christmas-treats-400",
+          "value": 400,
+          "text": "This dense holiday cake contains dried or candied fruit and nuts and is known for keeping well when properly stored.",
+          "response": "What is fruitcake?",
+          "originalText": "This treat was originally baked at the end of harvest season, and designed to be eaten at the beginning of the next harvest season, made to last forever",
+          "editorialNote": "Replaced the unqualified origin story and the claim that it lasts forever with a verifiable description. The intended response remains fruitcake.",
+          "sources": [
+            "https://www.kingarthurbaking.com/recipes/everyones-favorite-fruitcake-recipe",
+            "https://phys.org/news/2021-12-magnificent-history-maligned-misunderstood-fruitcake.html"
+          ],
+          "funFact": "Smithsonian describes a European custom of saving harvest fruitcake until just before the next harvest for good luck. In 2017, conservators also reported finding a century-old fruitcake in Antarctica.",
+          "funFactSources": [
+            "https://www.smithsonianmag.com/arts-culture/the-inevitable-detestable-fruitcake-74923475/",
+            "https://nzaht.org/century-old-fruitcake/"
+          ],
+          "funFactVerifiedOn": "2026-12-06"
+        },
+        {
+          "id": "christmas-treats-600",
+          "value": 600,
+          "text": "This German Christmas bread often contains dried fruit and is dusted with powdered sugar.",
+          "response": "What is stollen?",
+          "acceptedResponses": [
+            "What is Christstollen?"
+          ],
+          "sources": [
+            "https://www.kingarthurbaking.com/recipes/our-easiest-stollen-recipe"
+          ]
+        },
+        {
+          "id": "christmas-treats-800",
+          "value": 800,
+          "text": "This tall, sweet Italian Christmas bread traditionally contains candied fruit and raisins.",
+          "response": "What is panettone?",
+          "sources": [
+            "https://www.italia.it/en/italy/things-to-do/history-of-pandoro-and-panettone"
+          ]
+        },
+        {
+          "id": "christmas-treats-1000",
+          "value": 1000,
+          "text": "This Christmas dessert is called bûche de Noël in French.",
+          "response": "What is a Yule log cake?",
+          "acceptedResponses": [
+            "What is a Yule log?"
+          ],
+          "sources": [
+            "https://agriculture.gouv.fr/dou-vient-la-tradition-de-la-buche-de-noel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "christmas-characters",
+      "name": "Christmas Characters",
+      "clues": [
+        {
+          "id": "christmas-characters-200",
+          "value": 200,
+          "text": "This Peanuts character quotes Luke 2 and explains what Christmas is all about.",
+          "response": "Who is Linus van Pelt?",
+          "acceptedResponses": [
+            "Who is Linus?"
+          ],
+          "sources": [
+            "https://www.csmonitor.com/Arts-Culture/Books/2012/1129/Charlie-Brown-s-Christmas-Stocking"
+          ]
+        },
+        {
+          "id": "christmas-characters-400",
+          "value": 400,
+          "text": "In Disney's 1983 Mickey's Christmas Carol, Goofy plays this character.",
+          "response": "Who is Jacob Marley?",
+          "acceptedResponses": [
+            "Who is Marley?"
+          ],
+          "sources": [
+            "https://d23.com/mickeys-christmas-carol-as-told-on-main-street-u-s-a/",
+            "https://d23.com/inside-walt-disney-archives-holiday-exhibit/"
+          ]
+        },
+        {
+          "id": "christmas-characters-600",
+          "value": 600,
+          "text": "These two characters are the robbers in Home Alone.",
+          "response": "Who are Harry and Marv?",
+          "verificationNote": "Both names are required; their order does not matter.",
+          "sources": [
+            "https://d23.com/5-fantastic-things-to-watch-this-week-122120/"
+          ]
+        },
+        {
+          "id": "christmas-characters-800",
+          "value": 800,
+          "text": "This is the name of Tim Allen's character in The Santa Clause.",
+          "response": "Who is Scott Calvin?",
+          "sources": [
+            "https://d23.com/the-world-premiere-of-the-santa-clauses-transforms-walt-disney-studios-into-the-north-pole/"
+          ]
+        },
+        {
+          "id": "christmas-characters-1000",
+          "value": 1000,
+          "text": "These are the names of the two children hidden beneath the Ghost of Christmas Present's robe in A Christmas Carol.",
+          "response": "Who are Ignorance and Want?",
+          "verificationNote": "In Stave Three, the boy is Ignorance and the girl is Want. Both names are required.",
+          "sources": [
+            "https://www.gutenberg.org/files/46/46-h/46-h.htm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "all-things-christmas",
+      "name": "All Things Christmas",
+      "clues": [
+        {
+          "id": "all-things-christmas-200",
+          "value": 200,
+          "text": "The Christian season encompassing the four Sundays leading up to Christmas is known by this name.",
+          "response": "What is Advent?",
+          "verificationNote": "The clue refers to the Western Christian observance described by the USCCB.",
+          "sources": [
+            "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+          ]
+        },
+        {
+          "id": "all-things-christmas-400",
+          "value": 400,
+          "text": "This popular Christmas plant comes in varieties with red or white, leaf-like bracts surrounding its small flowers.",
+          "response": "What is a poinsettia?",
+          "originalText": "This red and white plant is a popular Christmas decoration.",
+          "editorialNote": "Clarified that red and white are available bract colors, rather than implying every plant has both colors or that the colorful bracts are the flowers.",
+          "sources": [
+            "https://extension.umd.edu/resource/poinsettias"
+          ],
+          "funFact": "The colorful parts of a poinsettia are modified leaves called bracts. Its actual flowers are the small yellow structures in the center; varieties also come in pink and marbled colors.",
+          "funFactSources": [
+            "https://extension.umd.edu/resource/poinsettias"
+          ],
+          "funFactVerifiedOn": "2026-12-06"
+        },
+        {
+          "id": "all-things-christmas-600",
+          "value": 600,
+          "text": "This company created the Kobe 6 Grinch basketball shoe.",
+          "response": "What is Nike?",
+          "sources": [
+            "https://sneakernews.com/2021/04/13/nike-kobe-6-grinch-restock-5th-anniversary-final-game/"
+          ]
+        },
+        {
+          "id": "all-things-christmas-800",
+          "value": 800,
+          "text": "This Christmas book features the Herdman family.",
+          "response": "What is The Best Christmas Pageant Ever?",
+          "sources": [
+            "https://catalog.wake.gov/Record/276263",
+            "https://stores.progenypress.com/best-christmas-pageant-ever-the-book/"
+          ]
+        },
+        {
+          "id": "all-things-christmas-1000",
+          "value": 1000,
+          "text": "This Hogwarts professor hosts the Christmas party attended by Harry and Hermione in Harry Potter and the Half-Blood Prince.",
+          "response": "Who is Professor Horace Slughorn?",
+          "acceptedResponses": [
+            "Who is Slughorn?",
+            "Who is Professor Slughorn?",
+            "Who is Horace Slughorn?"
+          ],
+          "originalText": "This professor hosts an annual Christmas party and invites Harry and Hermione.",
+          "editorialNote": "Anchored the clue to the documented party in Half-Blood Prince instead of asserting that it happens annually.",
+          "sources": [
+            "https://www.harrypotter.com/features/39-favourite-harry-potter-moments",
+            "https://www.hp-lexicon.org/event/december-20-1996-slughorn-s-christmas-party/"
+          ],
+          "funFact": "Slughorn's Christmas party has an unusual guest: a vampire named Sanguini. The gathering celebrates students in his exclusive Slug Club.",
+          "funFactSources": [
+            "https://www.harrypotter.com/features/harry-potter-parties-we-all-wanted-to-go-to"
+          ],
+          "funFactVerifiedOn": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "christmas-brain-teaser",
+      "name": "Christmas Brain Teaser",
+      "clues": [
+        {
+          "id": "christmas-brain-teaser-200",
+          "value": 200,
+          "text": "This Christmas word is an anagram of LENO.",
+          "response": "What is Noel?",
+          "acceptedResponses": [
+            "What is Noël?"
+          ],
+          "verificationNote": "LENO and NOEL contain the same four letters. Noel means Christmas; the accent is optional in this English-language word puzzle.",
+          "sources": [
+            "https://dictionary.cambridge.org/dictionary/english/noel"
+          ]
+        },
+        {
+          "id": "christmas-brain-teaser-400",
+          "value": 400,
+          "text": "This many reindeer are named in Rudolph the Red-Nosed Reindeer, including Rudolph.",
+          "response": "What is nine?",
+          "verificationNote": "The song names eight reindeer in its introduction, plus Rudolph: 8 + 1 = 9. Corrected the spelling of Rudolph and the plural reindeer.",
+          "sources": [
+            "https://www.geneautry.com/clubhouse/christmas/geneautry_rudolphsong.php"
+          ]
+        },
+        {
+          "id": "christmas-brain-teaser-600",
+          "value": 600,
+          "text": "This many ornaments are not red on a Christmas tree decorated with 48 ornaments, one quarter of which are red.",
+          "response": "What is thirty-six?",
+          "verificationNote": "Calculated directly: 48 ÷ 4 = 12 red ornaments; 48 − 12 = 36 ornaments that are not red.",
+          "sources": []
+        },
+        {
+          "id": "christmas-brain-teaser-800",
+          "value": 800,
+          "text": "This is the total number of golden rings given across all twelve days in the cumulative song The Twelve Days of Christmas.",
+          "response": "What is forty?",
+          "verificationNote": "Five rings are given on each of days 5 through 12, inclusive: 8 days × 5 rings = 40. Five is the count on an individual day, rather than the cumulative total.",
+          "sources": [
+            "https://cms.math.ca/wp-content/uploads/crux-pdfs/Crux_v3n10_Dec.pdf"
+          ]
+        },
+        {
+          "id": "christmas-brain-teaser-1000",
+          "value": 1000,
+          "text": "Two fathers and two sons each receive one Christmas present, yet only three presents are needed. This family relationship makes it possible.",
+          "response": "Who are a grandfather, his son, and his grandson?",
+          "verificationNote": "There are three people. The middle person is both a son and a father, so the group contains two fathers and two sons. One present per person requires three presents.",
+          "sources": []
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+      }
+
+      function formatMoney(value) {
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+      }
+
+      function validateData(data) {
+        if (!data || typeof data.id !== 'string' || !data.id.trim() || !Array.isArray(data.categories) || data.categories.length !== 8) {
+          throw new Error('Choose a clue file with a game id and exactly 8 categories.');
+        }
+        const categoryIds = new Set();
+        const clueIds = new Set();
+        const values = [200, 400, 600, 800, 1000];
+        data.categories.forEach((category) => {
+          if (!category || typeof category.id !== 'string' || !category.id.trim() || categoryIds.has(category.id) || typeof category.name !== 'string' || !category.name.trim() || !Array.isArray(category.clues) || category.clues.length !== 5) {
+            throw new Error('Each category needs a unique id, a name, and 5 clues.');
+          }
+          categoryIds.add(category.id);
+          category.clues.forEach((clue, row) => {
+            if (!clue || typeof clue.id !== 'string' || !clue.id.trim() || clueIds.has(clue.id) || clue.value !== values[row] || typeof clue.text !== 'string' || !clue.text.trim() || typeof clue.response !== 'string' || !clue.response.trim()) {
+              throw new Error('Each clue needs a unique id, text, a response, and a value of $200, $400, $600, $800, or $1,000 in row order.');
+            }
+            clueIds.add(clue.id);
+            if (clue.acceptedResponses !== undefined && (!Array.isArray(clue.acceptedResponses) || clue.acceptedResponses.some((response) => typeof response !== 'string' || !response.trim()))) {
+              throw new Error('Accepted responses must be a list of nonempty strings.');
+            }
+            if (clue.verificationNote !== undefined && typeof clue.verificationNote !== 'string') {
+              throw new Error('Judging notes must be text.');
+            }
+            if (clue.funFact !== undefined && typeof clue.funFact !== 'string') {
+              throw new Error('Fun facts must be text.');
+            }
+            if (clue.funFactSources !== undefined && (!Array.isArray(clue.funFactSources) || clue.funFactSources.some((url) => typeof url !== 'string' || !/^https?:\/\//i.test(url)))) {
+              throw new Error('Fun fact sources must be a list of HTTP or HTTPS links.');
+            }
+          });
+        });
+        return data;
+      }
+
+      function renderSheets(data) {
+        const sheets = [];
+        const sheetCount = Math.ceil(data.categories.length / 2);
+        for (let index = 0; index < data.categories.length; index += 2) {
+          const pair = data.categories.slice(index, index + 2);
+          const categories = pair.map((category) => {
+            const clues = category.clues.map((clue) => {
+              const alternatives = clue.acceptedResponses?.length
+                ? `<p class="alternatives"><strong>Also accept:</strong> ${clue.acceptedResponses.map(escapeHTML).join(' / ')}</p>` : '';
+              const factSources = clue.funFactSources?.length
+                ? `<p class="fun-fact-sources">${clue.funFactSources.map((url, sourceIndex) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${clue.funFactSources.length === 1 ? 'Source' : 'Source ' + (sourceIndex + 1)}</a>`).join('')}</p>` : '';
+              const fact = clue.funFact
+                ? `<p class="fun-fact"><strong>Fun fact:</strong> ${escapeHTML(clue.funFact)}</p>${factSources}` : '';
+              const note = clue.verificationNote
+                ? `<p class="judge-note"><strong>Judge's note:</strong> ${escapeHTML(clue.verificationNote)}</p>` : '';
+              return `<article class="clue"><div class="clue-line"><span class="amount">${formatMoney(clue.value)}</span><div><p class="clue-text">${escapeHTML(clue.text)}</p><p class="response">${escapeHTML(clue.response)}</p>${alternatives}${fact}${note}</div></div></article>`;
+            }).join('');
+            return `<section class="category" aria-labelledby="category-${index}-${escapeHTML(category.id)}"><h2 id="category-${index}-${escapeHTML(category.id)}">${escapeHTML(category.name)}</h2>${clues}</section>`;
+          }).join('');
+          sheets.push(`<div class="sheet"><div class="sheet-heading"><span class="sheet-title">Christmas Jeopardy!</span><span class="sheet-subtitle">Judges' reference · Single Jeopardy</span></div><div class="category-pair">${categories}</div><div class="sheet-footer"><span>Clues, correct responses &amp; accepted alternatives</span><span>Category pair ${index / 2 + 1} of ${sheetCount}</span></div></div>`);
+        }
+        return sheets.join('');
+      }
+
+      let selectionVersion = 0;
+
+      function display(data, source) {
+        validateData(data);
+        $('sheets').innerHTML = renderSheets(data);
+        const count = data.categories.reduce((total, category) => total + category.clues.length, 0);
+        $('status').textContent = `${source} · ${data.categories.length} categories · ${count} clues`;
+        $('error').hidden = true;
+        $('print').disabled = false;
+      }
+
+      function showError(message) {
+        $('error').textContent = message;
+        $('error').hidden = false;
+      }
+
+      $('print').addEventListener('click', () => window.print());
+      $('choose-file').addEventListener('click', () => $('clue-file').click());
+      $('show-notes').addEventListener('change', () => document.body.classList.toggle('show-notes', $('show-notes').checked));
+      $('clue-file').addEventListener('change', async () => {
+        const file = $('clue-file').files[0];
+        if (!file) return;
+        const version = ++selectionVersion;
+        try {
+          const data = JSON.parse(await file.text());
+          if (version === selectionVersion) display(data, file.name);
+        } catch (error) {
+          if (version === selectionVersion) showError(`Could not load ${file.name}. ${error.message} The previous reference has been kept.`);
+        } finally {
+          if (version === selectionVersion) $('clue-file').value = '';
+        }
+      });
+
+      try {
+        display(JSON.parse($('reference-data').textContent), 'Included copy of clues.json');
+      } catch (error) {
+        showError(`Could not load the included clues. ${error.message} Use Load clues.json to choose the clue file.`);
+      }
+
+      // Browsers restrict reading neighboring files from file://. On a server,
+      // prefer the adjacent JSON; for direct opening, the snapshot and picker work offline.
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        const version = selectionVersion;
+        fetch(new URL('clues.json', window.location.href), { cache: 'no-store' })
+          .then((response) => {
+            if (!response.ok) throw new Error('The adjacent clue file was unavailable.');
+            return response.json();
+          })
+          .then((data) => { if (version === selectionVersion) display(data, 'Loaded clues.json'); })
+          .catch(() => { /* Keep the included reference if no adjacent JSON can be read. */ });
+      }
+    })();
+  </script>
+</body>
+</html>
