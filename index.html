@@ -43,10 +43,10 @@
       max-width: 1920px;
       min-height: 100svh;
       margin: 0 auto;
-      padding: 27px clamp(16px, 3vw, 56px) 16px;
       display: flex;
       flex-direction: column;
     }
+    .game-screen { min-height: 100svh; flex-shrink: 0; padding: 27px clamp(16px, 3vw, 56px) 16px; display: flex; flex-direction: column; }
     .lights {
       position: absolute;
       inset: 0 0 auto;
@@ -59,7 +59,7 @@
     .lights i { width: 5px; height: 9px; border-radius: 0 0 8px 8px; background: var(--gold); box-shadow: 0 1px 12px #ffcf7060; }
     .lights i:nth-child(3n) { background: var(--green); box-shadow: 0 1px 12px #81d3b050; }
     .lights i:nth-child(3n + 2) { background: var(--red); box-shadow: 0 1px 12px #ef7d8850; }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .footer-actions { display: flex; align-items: center; gap: 10px; }
     .button {
       min-height: 44px;
       border: 1px solid var(--line);
@@ -81,10 +81,6 @@
     .button.danger:hover { background: #bc3c54; }
     .button.quiet { background: transparent; }
     .icon-button { padding: 10px; width: 44px; }
-    .board-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
-    .board-tools { display: flex; align-items: center; gap: clamp(12px, 1.5vw, 28px); margin-left: auto; }
-    .round-label { display: flex; align-items: center; gap: 9px; text-transform: uppercase; font-size: 13px; font-weight: 650; letter-spacing: .15em; }
-    .round-label svg { width: 15px; height: 15px; color: var(--gold); }
     .remaining { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .remaining strong { color: var(--white); font-weight: 600; }
     .board-scroll { border: 1px solid #344876; border-radius: var(--radius); padding: 7px; background: #030923; box-shadow: 0 15px 55px #0004; overflow-x: auto; flex: 1; display: flex; }
@@ -144,7 +140,7 @@
     .team-name { font-size: clamp(14px, 1.15vw, 18px); font-weight: 600; overflow-wrap: anywhere; }
     .team-total { font-family: Georgia, "Times New Roman", serif; color: var(--gold); font-weight: 700; font-size: clamp(23px, 2.2vw, 34px); white-space: nowrap; font-variant-numeric: tabular-nums; }
     .empty-teams { display: block; padding: 22px; border: 1px dashed var(--line); border-radius: 9px; text-align: center; color: var(--muted); }
-    .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; font-size: 12px; color: var(--muted); }
+    .footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 16px clamp(16px, 3vw, 56px); font-size: 12px; color: var(--muted); }
     .save-status { display: inline-flex; align-items: center; gap: 6px; }
     .save-status svg { width: 14px; height: 14px; color: var(--green); }
     .storage-warning { margin: 0 0 16px; padding: 12px 16px; font-size: 14px; color: #ffe2a3; background: #482a20; border: 1px solid #966737; border-radius: 8px; }
@@ -194,17 +190,15 @@
     /* TV layout: fills a 1920 x 1080 display, with room around the edges.
        Viewport units also accommodate browser chrome and OS display scaling. */
     @media (min-width: 1100px) and (min-height: 650px) {
-      .app {
+      .game-screen {
         height: 100svh;
         min-height: 0;
         padding: clamp(18px, 3vh, 32px) clamp(28px, 2.5vw, 48px);
       }
-      .board-meta, .score-section, .footer { flex-shrink: 0; }
-      .header-actions .button { min-height: 48px; font-size: clamp(14px, .9vw, 17px); }
-      .header-actions .icon-button { width: 48px; }
-      .board-meta { margin-bottom: clamp(8px, 1.1vh, 12px); }
-      .round-label, .remaining { font-size: clamp(14px, 1vw, 19px); }
-      .round-label svg { width: 19px; height: 19px; }
+      .score-section { flex-shrink: 0; }
+      .footer-actions .button { min-height: 48px; font-size: clamp(14px, .9vw, 17px); }
+      .footer-actions .icon-button { width: 48px; }
+      .remaining { font-size: clamp(14px, 1vw, 19px); }
       .board-scroll { min-height: 0; padding: 8px; }
       .board {
         min-height: 0;
@@ -223,7 +217,7 @@
       .team-number { font-size: clamp(12px, .75vw, 14px); }
       .team-name { font-size: clamp(17px, 1.22vw, 24px); line-height: 1.2; }
       .team-total { font-size: clamp(30px, 2.35vw, 46px); }
-      .footer { margin-top: clamp(10px, 1.2vh, 14px); font-size: clamp(13px, .85vw, 16px); }
+      .footer { padding: 16px clamp(28px, 2.5vw, 48px); font-size: clamp(13px, .85vw, 16px); }
       .save-status svg { width: 18px; height: 18px; }
       .clue-dialog { width: 1360px; max-width: calc(100vw - 96px); max-height: calc(100svh - 64px); }
       .clue-top { padding: 24px 36px 0; gap: 20px; }
@@ -247,8 +241,8 @@
       .setup-submit { min-height: 54px; font-size: 20px; }
       .toast { bottom: 36px; font-size: 20px; padding: 17px 28px; }
     }
-    @media (max-width: 900px) { .app { padding: 24px 16px 14px; } .team-card { padding: 13px 12px; flex-direction: column; align-items: flex-start; gap: 8px; } .footer { flex-wrap: wrap; } .board-scroll { flex: none; } .board { min-height: 430px; } }
-    @media (max-width: 520px) { .new-game-label { display: none; } #new-game { width: 44px; padding: 10px; } .header-actions { gap: 6px; } .teams { gap: 7px; } .team-card { padding: 12px 9px; } .team-total { font-size: 22px; } .team-name { font-size: 14px; } .remaining, .round-label { font-size: 11px; } .round-label { letter-spacing: .08em; } .clue-top { padding: 16px 16px 0; gap: 10px; } .clue-category { font-size: 11px; } .clue-value { font-size: 20px; } .award-panel { padding: 20px 16px; } .award-teams { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .setup-inner { padding: 26px 22px; } .name-fields { gap: 12px; } .score-section { margin-top: 18px; } }
+    @media (max-width: 900px) { .game-screen { padding: 24px 16px 14px; } .team-card { padding: 13px 12px; flex-direction: column; align-items: flex-start; gap: 8px; } .footer { flex-wrap: wrap; } .board-scroll { flex: none; } .board { min-height: 430px; } }
+    @media (max-width: 520px) { .new-game-label { display: none; } #new-game { width: 44px; padding: 10px; } .footer-actions { gap: 6px; } .teams { gap: 7px; } .team-card { padding: 12px 9px; } .team-total { font-size: 22px; } .team-name { font-size: 14px; } .remaining { font-size: 11px; } .clue-top { padding: 16px 16px 0; gap: 10px; } .clue-category { font-size: 11px; } .clue-value { font-size: 20px; } .award-panel { padding: 20px 16px; } .award-teams { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .setup-inner { padding: 26px 22px; } .name-fields { gap: 12px; } .score-section { margin-top: 18px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
@@ -262,23 +256,22 @@
   </svg>
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <main class="app" id="app" aria-label="Christmas Jeopardy game">
+    <div class="game-screen">
     <p class="storage-warning" id="storage-warning" role="alert" hidden></p>
-    <header class="board-meta">
-      <div class="round-label"><svg aria-hidden="true"><use href="#icon-sparkle"/></svg><span>Single Jeopardy</span></div>
-      <div class="board-tools">
-        <div class="remaining" id="remaining" aria-live="polite"><strong>40</strong> clues left</div>
-        <div class="header-actions">
-          <button class="button quiet icon-button" id="fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen"><svg aria-hidden="true"><use href="#icon-fullscreen"/></svg></button>
-          <button class="button quiet" id="new-game" type="button" title="Start a new game" aria-label="Start a new game"><svg aria-hidden="true"><use href="#icon-reset"/></svg><span class="new-game-label">New game</span></button>
-        </div>
-      </div>
-    </header>
     <section class="board-scroll" aria-label="Jeopardy board. On small screens, scroll horizontally to see every category." tabindex="0"><div class="board" id="board"></div></section>
     <section class="score-section" aria-label="Team scores">
       <div class="score-heading"><h2 class="section-label">Scores</h2></div>
       <div class="teams" id="teams" aria-live="polite"><div class="empty-teams">No teams</div></div>
     </section>
-    <footer class="footer"><span>Select a used tile to review.</span><span class="save-status" id="save-status"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Saved on this device</span></span></footer>
+    </div>
+    <footer class="footer">
+      <div class="remaining" id="remaining" aria-live="polite"><strong>40</strong> clues left</div>
+      <span class="save-status" id="save-status"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Saved on this device</span></span>
+      <div class="footer-actions">
+        <button class="button quiet icon-button" id="fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen"><svg aria-hidden="true"><use href="#icon-fullscreen"/></svg></button>
+        <button class="button quiet" id="new-game" type="button" title="Start a new game" aria-label="Start a new game"><svg aria-hidden="true"><use href="#icon-reset"/></svg><span class="new-game-label">New game</span></button>
+      </div>
+    </footer>
   </main>
 
   <dialog class="setup-dialog" id="setup-dialog" aria-labelledby="setup-title">
