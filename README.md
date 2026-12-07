@@ -11,8 +11,8 @@ The game board is a single HTML file, designed for a **1920 × 1080 TV**. There 
 - **Simple scoring:** award the full clue value to one team, with no deductions.
 - **Saved progress:** team names, used clues, awards, and an open clue survive a refresh in the same browser.
 - **Host corrections:** reopen a used clue to move or undo an award, or make an unawarded clue available again.
-- **Judges' reference:** printable clues, correct responses, accepted alternatives, and sourced fun facts.
-- **Clue editor:** edit the JSON file, including fun facts and their source links.
+- **Judges' reference:** printable clues, correct responses, and accepted alternatives.
+- **Clue editor:** edit the JSON file, including responses and their source links.
 
 Buzzing in and judging happen in person. The board handles clue availability and team winnings.
 
@@ -35,16 +35,15 @@ Open **`judges.html`** and select **Print reference**.
 - Use **US Letter, landscape, 100% scale**, with browser headers and footers turned off.
 - The layout pairs two categories per sheet.
 - Correct responses and accepted alternatives are always included.
-- Fun facts appear below the responses and print automatically. Their source links are available on screen.
 - **Include judging notes** adds explanations and calculation details; these may increase the page count.
 
 The page includes a copy of the current clues for immediate offline use. Use **Load clues.json** to load a newer file from your computer. When served over HTTP or HTTPS, it also attempts to load the adjacent `clues.json` automatically.
 
-## Edit clues and fun facts
+## Edit clues
 
 1. Open **`clue-editor.html`** in a desktop browser.
 2. Choose **Open clues.json** and select the file from your downloaded project folder.
-3. Select a category and edit its name, clues, correct responses, fun facts, or source links.
+3. Select a category and edit its name, clues, correct responses, or source links.
 4. Use the expandable section for accepted alternatives, judging notes, and clue source links.
 5. Select **Save changes** to overwrite the selected file in browsers that support direct file access, such as desktop Chrome or Edge. The browser may request permission to write the file.
 
@@ -79,14 +78,12 @@ An individual clue can look like this:
   "text": "This British holiday is celebrated on December 26.",
   "response": "What is Boxing Day?",
   "acceptedResponses": [],
-  "funFact": "",
-  "funFactSources": [],
   "verificationNote": "",
   "sources": ["https://www.timeanddate.com/holidays/uk/boxing-day"]
 }
 ```
 
-The board displays `text` during play. Responses and reference metadata are for the judges. The dataset also retains original wording and editorial notes for substantive corrections; estimates and folklore in fun facts are labeled accordingly. Recheck supporting sources when changing factual content.
+The board displays `text` during play. Responses and reference metadata are for the judges. The dataset also retains original wording and editorial notes for substantive corrections. Recheck supporting sources when changing factual content.
 
 ## Publish with GitHub Pages
 
@@ -114,7 +111,7 @@ After Pages is enabled, the expected addresses are:
 | File | Purpose |
 | --- | --- |
 | `index.html` | Self-contained TV game board with embedded clues and browser-local game state |
-| `clues.json` | Editable clue data, question-form responses, alternatives, source links, and fun facts |
+| `clues.json` | Editable clue data, question-form responses, alternatives, and source links |
 | `clue-editor.html` | Local JSON editor with direct-save support and a download fallback |
 | `judges.html` | Printable judges' reference with an embedded offline copy and JSON loading |
 | `Category-Clue-List.txt` | Original category and clue list |

@@ -104,9 +104,8 @@
           category.clues.forEach((clue, row) => {
             if (!clue || typeof clue.id !== 'string' || !clue.id.trim() || clueIds.has(clue.id) || clue.value !== [200, 400, 600, 800, 1000][row] || typeof clue.text !== 'string' || !clue.text.trim() || typeof clue.response !== 'string' || !clue.response.trim()) throw new Error('Every clue needs a unique id, text, a correct response, and its original dollar amount.');
             clueIds.add(clue.id);
-            for (const field of ['acceptedResponses', 'sources', 'funFactSources']) if (clue[field] !== undefined && (!Array.isArray(clue[field]) || clue[field].some(value => typeof value !== 'string'))) throw new Error(field + ' must be a list of text values.');
+            for (const field of ['acceptedResponses', 'sources']) if (clue[field] !== undefined && (!Array.isArray(clue[field]) || clue[field].some(value => typeof value !== 'string'))) throw new Error(field + ' must be a list of text values.');
             if (clue.verificationNote !== undefined && typeof clue.verificationNote !== 'string') throw new Error('Judging notes must be text.');
-            if (clue.funFact !== undefined && typeof clue.funFact !== 'string') throw new Error('Fun facts must be text.');
           });
         });
         return candidate;
@@ -144,8 +143,6 @@
             <h2 id="clue-heading-${row}">${money(clue.value)}</h2>
             <div class="field"><label for="text-${row}">Clue shown on the board</label><textarea id="text-${row}" data-row="${row}" data-field="text" rows="3">${escapeHTML(clue.text)}</textarea></div>
             <div class="field"><label for="response-${row}">Correct response</label><textarea id="response-${row}" data-row="${row}" data-field="response" rows="2">${escapeHTML(clue.response)}</textarea><p class="field-hint">Use question form, such as “Who is Mariah Carey?” or “What is Boxing Day?”</p></div>
-            <div class="field"><label for="fun-fact-${row}">Fun fact (optional)</label><textarea id="fun-fact-${row}" data-row="${row}" data-field="funFact" rows="3">${escapeHTML(clue.funFact || '')}</textarea><p class="field-hint">Appears below the response and accepted alternatives in the judges' reference, including printed copies.</p></div>
-            <div class="field"><label for="fun-fact-sources-${row}">Fun fact source links — one per line</label><textarea id="fun-fact-sources-${row}" data-row="${row}" data-field="funFactSources" rows="2">${escapeHTML((clue.funFactSources || []).join('\n'))}</textarea><p class="field-hint">Use complete http:// or https:// links to sources supporting the fun fact.</p></div>
             <details><summary>Accepted alternatives, judging notes &amp; sources</summary><div class="extra-fields">
               <div class="field"><label for="alternatives-${row}">Accepted alternatives — one per line</label><textarea id="alternatives-${row}" data-row="${row}" data-field="acceptedResponses">${escapeHTML((clue.acceptedResponses || []).join('\n'))}</textarea></div>
               <div class="field"><label for="notes-${row}">Judging notes</label><textarea id="notes-${row}" data-row="${row}" data-field="verificationNote">${escapeHTML(clue.verificationNote || '')}</textarea></div>
@@ -198,10 +195,10 @@
         if (!data || busy) return;
         const { field, row } = event.target.dataset;
         if (field === 'name') { data.categories[active].name = event.target.value; renderNav(); }
-        else if (['text', 'response', 'acceptedResponses', 'verificationNote', 'sources', 'funFact', 'funFactSources'].includes(field) && /^\d+$/.test(row)) {
+        else if (['text', 'response', 'acceptedResponses', 'verificationNote', 'sources'].includes(field) && /^\d+$/.test(row)) {
           const clue = data.categories[active].clues[Number(row)];
           if (!clue) return;
-          if (['acceptedResponses', 'sources', 'funFactSources'].includes(field)) clue[field] = event.target.value.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
+          if (['acceptedResponses', 'sources'].includes(field)) clue[field] = event.target.value.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
           else clue[field] = event.target.value;
         } else return;
         clearError(); updateControls();
@@ -218,7 +215,6 @@
             else if (!clue.response.trim().endsWith('?')) { message = `${category.name}, ${money(clue.value)} needs a correct response in question form ending in a question mark.`; field = `response-${row}`; }
             else if ((clue.acceptedResponses || []).some(response => !response.trim().endsWith('?'))) { message = `${category.name}, ${money(clue.value)}: accepted alternatives should also end in a question mark.`; field = `alternatives-${row}`; }
             else if ((clue.sources || []).some(url => { try { return !['https:', 'http:'].includes(new URL(url).protocol); } catch { return true; } })) { message = `${category.name}, ${money(clue.value)} has an invalid source URL.`; field = `sources-${row}`; }
-            else if ((clue.funFactSources || []).some(url => { try { return !['https:', 'http:'].includes(new URL(url).protocol); } catch { return true; } })) { message = `${category.name}, ${money(clue.value)} has an invalid fun fact source URL. Use a complete http:// or https:// link.`; field = `fun-fact-sources-${row}`; }
           }
           if (message) {
             active = index; renderNav(); renderEditor(); showError(message);

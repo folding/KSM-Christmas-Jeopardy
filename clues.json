@@ -16,12 +16,7 @@
           "editorialNote": "Replaced the unsourced fixed annual royalty figure with the documented release year and supplied the complete song title. The intended response is unchanged.",
           "sources": [
             "https://www.sonymusic.com/legacy/all-i-want-for-christmas-is-you-makes-history/"
-          ],
-          "funFact": "In 2024, law firm Manatt estimated the song's earnings at about $3.4 million per year. That is an estimate, rather than a confirmed fixed yearly payment.",
-          "funFactSources": [
-            "https://www.manatt.com/insights/news/2024/bromley-quoted-in-cnbc-about-revenue-for-artists-t"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         },
         {
           "id": "christmas-songs-400",
@@ -41,12 +36,7 @@
           "editorialNote": "Added the lyricist to distinguish the intended carol from other songs celebrating the Savior's arrival.",
           "sources": [
             "https://hymnary.org/text/joy_to_the_world_the_lord_is_come"
-          ],
-          "funFact": "Isaac Watts first published the words in 1719 in The Psalms of David Imitated, as a paraphrase of Psalm 98.",
-          "funFactSources": [
-            "https://www.hymnary.org/text/joy_to_the_world_the_lord_is_come?page=1&q=text%2Fjoy_to_the_world_the_lord_is_come"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         },
         {
           "id": "christmas-songs-800",
@@ -265,12 +255,7 @@
           "editorialNote": "Explicitly framed the origin story as tradition, rather than established history. The shepherd's-crook explanation is folklore, not a proven account of the candy cane's invention.",
           "sources": [
             "https://www.history.com/articles/candy-canes-invented-germany?linkId=61077526"
-          ],
-          "funFact": "A popular legend traces the hooked candy to a choirmaster in Cologne in 1670, who supposedly gave it to children to keep them quiet. The tale is folklore, not a proven origin story.",
-          "funFactSources": [
-            "https://www.history.com/articles/candy-canes-invented-germany?linkId=61077526"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         },
         {
           "id": "christmas-treats-400",
@@ -282,13 +267,7 @@
           "sources": [
             "https://www.kingarthurbaking.com/recipes/everyones-favorite-fruitcake-recipe",
             "https://phys.org/news/2021-12-magnificent-history-maligned-misunderstood-fruitcake.html"
-          ],
-          "funFact": "Smithsonian describes a European custom of saving harvest fruitcake until just before the next harvest for good luck. In 2017, conservators also reported finding a century-old fruitcake in Antarctica.",
-          "funFactSources": [
-            "https://www.smithsonianmag.com/arts-culture/the-inevitable-detestable-fruitcake-74923475/",
-            "https://nzaht.org/century-old-fruitcake/"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         },
         {
           "id": "christmas-treats-600",
@@ -408,12 +387,7 @@
           "editorialNote": "Clarified that red and white are available bract colors, rather than implying every plant has both colors or that the colorful bracts are the flowers.",
           "sources": [
             "https://extension.umd.edu/resource/poinsettias"
-          ],
-          "funFact": "The colorful parts of a poinsettia are modified leaves called bracts. Its actual flowers are the small yellow structures in the center; varieties also come in pink and marbled colors.",
-          "funFactSources": [
-            "https://extension.umd.edu/resource/poinsettias"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         },
         {
           "id": "all-things-christmas-600",
@@ -449,12 +423,7 @@
           "sources": [
             "https://www.harrypotter.com/features/39-favourite-harry-potter-moments",
             "https://www.hp-lexicon.org/event/december-20-1996-slughorn-s-christmas-party/"
-          ],
-          "funFact": "Slughorn's Christmas party has an unusual guest: a vampire named Sanguini. The gathering celebrates students in his exclusive Slug Club.",
-          "funFactSources": [
-            "https://www.harrypotter.com/features/harry-potter-parties-we-all-wanted-to-go-to"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         }
       ]
     },

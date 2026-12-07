@@ -44,9 +44,6 @@
     .clue-text { font-size: 15px; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
     .response { font-size: 15px; line-height: 1.4; font-weight: 750; margin: 5px 0 0; overflow-wrap: anywhere; }
     .alternatives { font-size: 12px; color: #3a4960; line-height: 1.4; margin: 4px 0 0; overflow-wrap: anywhere; }
-    .fun-fact { font-size: 12px; color: #364c45; line-height: 1.45; margin: 7px 0 0; overflow-wrap: anywhere; }
-    .fun-fact-sources { font-size: 11px; margin: 3px 0 0; }
-    .fun-fact-sources a { color: #315b89; text-underline-offset: 2px; margin-right: 10px; }
     .judge-note { font-size: 12px; color: #48536a; line-height: 1.45; margin: 6px 0 0; padding-left: 9px; border-left: 2px solid #b8c3d5; overflow-wrap: anywhere; }
     body:not(.show-notes) .judge-note { display: none; }
     .sheet-footer { margin: 19px 0 0; border-top: 1px solid #d4dbe5; padding-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; color: #5b6678; }
@@ -55,7 +52,7 @@
     @page { size: letter landscape; margin: .45in; }
     @media print {
       :root, body { background: white; color: black; }
-      .controls, .screen-only, .fun-fact-sources { display: none !important; }
+      .controls, .screen-only { display: none !important; }
       .sheets { max-width: none; margin: 0; padding: 0; }
       .sheet { border: 0; border-radius: 0; box-shadow: none; margin: 0; padding: 0; break-after: page; page-break-after: always; }
       .sheet:last-child { break-after: auto; page-break-after: auto; }
@@ -68,7 +65,7 @@
       .clue-line { grid-template-columns: 39pt minmax(0, 1fr); gap: 7pt; }
       .amount, .clue-text, .response { font-size: 10.5pt; line-height: 1.32; color: black; }
       .response { margin-top: 3pt; }
-      .alternatives, .judge-note, .fun-fact { font-size: 9pt; line-height: 1.3; color: black; margin-top: 3pt; }
+      .alternatives, .judge-note { font-size: 9pt; line-height: 1.3; color: black; margin-top: 3pt; }
       .judge-note { padding-left: 6pt; border-color: #888; }
       .sheet-footer { margin-top: 10pt; padding-top: 6pt; font-size: 8pt; color: black; border-color: #888; }
     }
@@ -78,7 +75,7 @@
   <header class="controls">
     <p class="eyebrow">Single Jeopardy · Christmas party</p>
     <h1>Judges' reference</h1>
-    <p class="intro">Every clue and its correct response, grouped by category and dollar amount. Accepted alternatives and verified fun facts appear below the responses. Fun facts are also included when printing.</p>
+    <p class="intro">Every clue and its correct response, grouped by category and dollar amount. Accepted alternatives appear below the responses.</p>
     <div class="toolbar">
       <button class="button primary" id="print" type="button" disabled>Print reference</button>
       <button class="button" id="choose-file" type="button">Load clues.json</button>
@@ -115,12 +112,7 @@
           "editorialNote": "Replaced the unsourced fixed annual royalty figure with the documented release year and supplied the complete song title. The intended response is unchanged.",
           "sources": [
             "https://www.sonymusic.com/legacy/all-i-want-for-christmas-is-you-makes-history/"
-          ],
-          "funFact": "In 2024, law firm Manatt estimated the song's earnings at about $3.4 million per year. That is an estimate, rather than a confirmed fixed yearly payment.",
-          "funFactSources": [
-            "https://www.manatt.com/insights/news/2024/bromley-quoted-in-cnbc-about-revenue-for-artists-t"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         },
         {
           "id": "christmas-songs-400",
@@ -140,12 +132,7 @@
           "editorialNote": "Added the lyricist to distinguish the intended carol from other songs celebrating the Savior's arrival.",
           "sources": [
             "https://hymnary.org/text/joy_to_the_world_the_lord_is_come"
-          ],
-          "funFact": "Isaac Watts first published the words in 1719 in The Psalms of David Imitated, as a paraphrase of Psalm 98.",
-          "funFactSources": [
-            "https://www.hymnary.org/text/joy_to_the_world_the_lord_is_come?page=1&q=text%2Fjoy_to_the_world_the_lord_is_come"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         },
         {
           "id": "christmas-songs-800",
@@ -364,12 +351,7 @@
           "editorialNote": "Explicitly framed the origin story as tradition, rather than established history. The shepherd's-crook explanation is folklore, not a proven account of the candy cane's invention.",
           "sources": [
             "https://www.history.com/articles/candy-canes-invented-germany?linkId=61077526"
-          ],
-          "funFact": "A popular legend traces the hooked candy to a choirmaster in Cologne in 1670, who supposedly gave it to children to keep them quiet. The tale is folklore, not a proven origin story.",
-          "funFactSources": [
-            "https://www.history.com/articles/candy-canes-invented-germany?linkId=61077526"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         },
         {
           "id": "christmas-treats-400",
@@ -381,13 +363,7 @@
           "sources": [
             "https://www.kingarthurbaking.com/recipes/everyones-favorite-fruitcake-recipe",
             "https://phys.org/news/2021-12-magnificent-history-maligned-misunderstood-fruitcake.html"
-          ],
-          "funFact": "Smithsonian describes a European custom of saving harvest fruitcake until just before the next harvest for good luck. In 2017, conservators also reported finding a century-old fruitcake in Antarctica.",
-          "funFactSources": [
-            "https://www.smithsonianmag.com/arts-culture/the-inevitable-detestable-fruitcake-74923475/",
-            "https://nzaht.org/century-old-fruitcake/"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         },
         {
           "id": "christmas-treats-600",
@@ -507,12 +483,7 @@
           "editorialNote": "Clarified that red and white are available bract colors, rather than implying every plant has both colors or that the colorful bracts are the flowers.",
           "sources": [
             "https://extension.umd.edu/resource/poinsettias"
-          ],
-          "funFact": "The colorful parts of a poinsettia are modified leaves called bracts. Its actual flowers are the small yellow structures in the center; varieties also come in pink and marbled colors.",
-          "funFactSources": [
-            "https://extension.umd.edu/resource/poinsettias"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         },
         {
           "id": "all-things-christmas-600",
@@ -548,12 +519,7 @@
           "sources": [
             "https://www.harrypotter.com/features/39-favourite-harry-potter-moments",
             "https://www.hp-lexicon.org/event/december-20-1996-slughorn-s-christmas-party/"
-          ],
-          "funFact": "Slughorn's Christmas party has an unusual guest: a vampire named Sanguini. The gathering celebrates students in his exclusive Slug Club.",
-          "funFactSources": [
-            "https://www.harrypotter.com/features/harry-potter-parties-we-all-wanted-to-go-to"
-          ],
-          "funFactVerifiedOn": "2026-12-06"
+          ]
         }
       ]
     },
@@ -651,12 +617,6 @@
             if (clue.verificationNote !== undefined && typeof clue.verificationNote !== 'string') {
               throw new Error('Judging notes must be text.');
             }
-            if (clue.funFact !== undefined && typeof clue.funFact !== 'string') {
-              throw new Error('Fun facts must be text.');
-            }
-            if (clue.funFactSources !== undefined && (!Array.isArray(clue.funFactSources) || clue.funFactSources.some((url) => typeof url !== 'string' || !/^https?:\/\//i.test(url)))) {
-              throw new Error('Fun fact sources must be a list of HTTP or HTTPS links.');
-            }
           });
         });
         return data;
@@ -671,13 +631,9 @@
             const clues = category.clues.map((clue) => {
               const alternatives = clue.acceptedResponses?.length
                 ? `<p class="alternatives"><strong>Also accept:</strong> ${clue.acceptedResponses.map(escapeHTML).join(' / ')}</p>` : '';
-              const factSources = clue.funFactSources?.length
-                ? `<p class="fun-fact-sources">${clue.funFactSources.map((url, sourceIndex) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${clue.funFactSources.length === 1 ? 'Source' : 'Source ' + (sourceIndex + 1)}</a>`).join('')}</p>` : '';
-              const fact = clue.funFact
-                ? `<p class="fun-fact"><strong>Fun fact:</strong> ${escapeHTML(clue.funFact)}</p>${factSources}` : '';
               const note = clue.verificationNote
                 ? `<p class="judge-note"><strong>Judge's note:</strong> ${escapeHTML(clue.verificationNote)}</p>` : '';
-              return `<article class="clue"><div class="clue-line"><span class="amount">${formatMoney(clue.value)}</span><div><p class="clue-text">${escapeHTML(clue.text)}</p><p class="response">${escapeHTML(clue.response)}</p>${alternatives}${fact}${note}</div></div></article>`;
+              return `<article class="clue"><div class="clue-line"><span class="amount">${formatMoney(clue.value)}</span><div><p class="clue-text">${escapeHTML(clue.text)}</p><p class="response">${escapeHTML(clue.response)}</p>${alternatives}${note}</div></div></article>`;
             }).join('');
             return `<section class="category" aria-labelledby="category-${index}-${escapeHTML(category.id)}"><h2 id="category-${index}-${escapeHTML(category.id)}">${escapeHTML(category.name)}</h2>${clues}</section>`;
           }).join('');
